@@ -6,9 +6,12 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, "..");
 const projectRoot = resolve(repoRoot, "..");
 const siteRoot = join(projectRoot, "site");
-const outputRoot = join(repoRoot, "docs");
-const basePath = "/local-first-ai-studio";
-const publicOrigin = "https://william420blake-debug.github.io";
+const cloudflareTarget = process.argv.includes("--cloudflare");
+const outputRoot = join(repoRoot, cloudflareTarget ? "cloudflare-site" : "docs");
+const basePath = cloudflareTarget ? "" : "/local-first-ai-studio";
+const publicOrigin = cloudflareTarget
+  ? "https://localfirstaistudio.pages.dev"
+  : "https://william420blake-debug.github.io";
 const publicUrl = `${publicOrigin}${basePath}`;
 const routes = ["/", "/readiness-checklist", "/terms", "/refund-policy", "/privacy"];
 
