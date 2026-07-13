@@ -1,0 +1,44 @@
+LOCAL FIRST AI STUDIO
+LOCAL AI READINESS CHECKLIST
+
+Complete this before installing software or buying hardware.
+
+1. WINDOWS AND SYSTEM TYPE
+Windows version:
+64-bit system?:
+
+2. PROCESSOR AND MEMORY
+Processor:
+Installed RAM:
+Usable RAM:
+
+3. GRAPHICS HARDWARE
+GPU name:
+Dedicated GPU memory:
+
+4. AVAILABLE STORAGE
+Drive:
+Free space:
+
+5. ONE USEFUL WORKFLOW
+Repeated task:
+Input:
+Desired output:
+How I verify the result:
+
+6. PRIVACY BOUNDARY
+Allowed folders:
+Off-limits folders:
+Internet access allowed?:
+
+7. SUCCESS THRESHOLD
+Minimum acceptable speed:
+Minimum acceptable quality:
+Real test example:
+
+DECISION GATE
+Do not buy hardware or promise an automated outcome yet. First test the
+smallest model and workflow that fit these answers.
+
+Local First AI Studio does not guarantee performance, income, customers,
+affiliate approval, or platform outcomes.
