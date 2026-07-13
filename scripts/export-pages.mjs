@@ -13,7 +13,7 @@ const publicOrigin = cloudflareTarget
   ? "https://localfirstaistudio.pages.dev"
   : "https://william420blake-debug.github.io";
 const publicUrl = `${publicOrigin}${basePath}`;
-const routes = ["/", "/readiness-checklist", "/terms", "/refund-policy", "/privacy"];
+const routes = ["/", "/readiness-checklist", "/start", "/support", "/terms", "/refund-policy", "/privacy"];
 
 const workerUrl = pathToFileURL(join(siteRoot, "dist", "server", "index.js"));
 workerUrl.searchParams.set("export", `${process.pid}-${Date.now()}`);
@@ -70,6 +70,8 @@ for (const route of routes) {
     .replaceAll('src="/assets/', `src="${basePath}/assets/`)
     .replaceAll('href="/local-ai-readiness-checklist.txt"', `href="${basePath}/local-ai-readiness-checklist.txt"`)
     .replaceAll('href="/readiness-checklist"', `href="${basePath}/readiness-checklist/"`)
+    .replaceAll('href="/start"', `href="${basePath}/start/"`)
+    .replaceAll('href="/support"', `href="${basePath}/support/"`)
     .replaceAll('href="/terms"', `href="${basePath}/terms/"`)
     .replaceAll('href="/refund-policy"', `href="${basePath}/refund-policy/"`)
     .replaceAll('href="/privacy"', `href="${basePath}/privacy/"`)
