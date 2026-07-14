@@ -1,0 +1,23 @@
+{
+  "computer": {
+    "operating_system": "64-bit Windows",
+    "processor": "AMD Ryzen 5 7535HS",
+    "installed_memory_gb": 16,
+    "usable_memory_gb": 13.3,
+    "graphics": "AMD Radeon 660M integrated graphics",
+    "dedicated_graphics_memory_gb": 2,
+    "storage_total_gb": 477,
+    "storage_used_gb": 260
+  },
+  "tested_local_engine": "Ollama 0.31.2",
+  "tested_model": "Qwen 3.5 0.8B",
+  "measured_observations": {
+    "qwen_3_5_4b_cpu_only": "A minimal response did not complete within 200 seconds and the run was stopped.",
+    "qwen_3_5_0_8b_cold_workflow": "Completed the bounded readiness workflow in 51.01 seconds at 7.47 output tokens per second.",
+    "acceleration": "Ollama reported CPU-only inference. Its log said the installed AMD driver was too old for GPU inference. No driver update was attempted."
+  },
+  "requested_workflow": "Turn a folder of owner-written project notes into a short prioritized action plan.",
+  "allowed_access": "One dedicated project folder containing synthetic or owner-approved notes.",
+  "forbidden_access": "Email, browser profiles, passwords, payment data, unrelated personal folders, and automatic publishing.",
+  "success_test": "Create a readable plan with priorities, open questions, and a human approval step without changing source notes."
+}
