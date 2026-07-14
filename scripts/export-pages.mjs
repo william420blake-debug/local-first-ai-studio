@@ -6,11 +6,14 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, "..");
 const projectRoot = resolve(repoRoot, "..");
 const siteRoot = join(projectRoot, "site");
-const outputRoot = join(repoRoot, "docs");
-const basePath = "/local-first-ai-studio";
-const publicOrigin = "https://william420blake-debug.github.io";
+const cloudflareTarget = process.argv.includes("--cloudflare");
+const outputRoot = join(repoRoot, cloudflareTarget ? "cloudflare-site" : "docs");
+const basePath = cloudflareTarget ? "" : "/local-first-ai-studio";
+const publicOrigin = cloudflareTarget
+  ? "https://localfirstaistudio.pages.dev"
+  : "https://william420blake-debug.github.io";
 const publicUrl = `${publicOrigin}${basePath}`;
-const routes = ["/", "/readiness-checklist", "/terms", "/refund-policy", "/privacy"];
+const routes = ["/", "/readiness-checklist", "/case-studies/budget-amd-laptop", "/start", "/support", "/terms", "/refund-policy", "/privacy"];
 
 const workerUrl = pathToFileURL(join(siteRoot, "dist", "server", "index.js"));
 workerUrl.searchParams.set("export", `${process.pid}-${Date.now()}`);
@@ -67,6 +70,9 @@ for (const route of routes) {
     .replaceAll('src="/assets/', `src="${basePath}/assets/`)
     .replaceAll('href="/local-ai-readiness-checklist.txt"', `href="${basePath}/local-ai-readiness-checklist.txt"`)
     .replaceAll('href="/readiness-checklist"', `href="${basePath}/readiness-checklist/"`)
+    .replaceAll('href="/case-studies/budget-amd-laptop"', `href="${basePath}/case-studies/budget-amd-laptop/"`)
+    .replaceAll('href="/start"', `href="${basePath}/start/"`)
+    .replaceAll('href="/support"', `href="${basePath}/support/"`)
     .replaceAll('href="/terms"', `href="${basePath}/terms/"`)
     .replaceAll('href="/refund-policy"', `href="${basePath}/refund-policy/"`)
     .replaceAll('href="/privacy"', `href="${basePath}/privacy/"`)
